@@ -1,0 +1,39 @@
+# Local secrets and task notes
+.env
+.env.*
+!.env.example
+data.md
+context.md
+
+# Backups and server snapshots
+server_backup_*/
+копия сервера где бот лежит/
+mastercert_api дополнение/
+
+# Generated runtime data
+backend/app/services/organization_data.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and archives
+*.log
+*.tar
+*.tar.gz
+*.zip
+
+# Local agent/tool settings
+.claude/
+

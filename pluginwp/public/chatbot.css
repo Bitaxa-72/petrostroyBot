@@ -1,0 +1,203 @@
+.chatbot-bar {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 350px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 56px;
+
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+
+    border: 0.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50px;
+    padding: 0 20px;
+    box-shadow:
+        0 8px 32px rgba(31, 38, 135, 0.15),
+        0 4px 16px rgba(31, 38, 135, 0.1),
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.3),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Иконка Edit слева */
+.chatbot-edit-icon {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-right: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    order: 1;
+    transition: transform 0.2s ease;
+}
+
+.chatbot-edit-icon img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    opacity: 0.85;
+}
+
+.chatbot-edit-icon:hover {
+    transform: scale(1.05);
+}
+
+.chatbot-edit-icon:hover img {
+    opacity: 1;
+}
+
+/* Поле ввода - слева от GIF */
+.chatbot-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    flex: 1;
+    color: #1d1d1f;
+    font-weight: 400;
+    order: 2;
+    min-width: 0;
+}
+
+.chatbot-input::placeholder {
+    color: rgba(60, 60, 67, 0.6);
+}
+
+/* Иконка GPT в центре - абсолютное позиционирование */
+.chatbot-send {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+}
+
+.gpt-icon {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+}
+
+.chatbot-send:hover {
+    transform: translate(-50%, -50%) scale(1.03);
+}
+
+/* Текст "Сказать..." справа */
+.chatbot-voice-label {
+    font-size: 17px;
+    color: rgba(60, 60, 67, 0.6);
+    font-weight: 400;
+    order: 3;
+    flex: 1;
+    text-align: right;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Иконка микрофона справа */
+.chatbot-voice {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-left: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    order: 4;
+    transition: transform 0.2s ease;
+}
+
+.chatbot-voice img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    opacity: 0.85;
+}
+
+.chatbot-voice:hover {
+    transform: scale(1.05);
+}
+
+.chatbot-voice:hover img {
+    opacity: 1;
+}
+
+/* Кнопка back - скрыта в свернутом состоянии */
+.chatbot-back {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    order: 5;
+    transition: transform 0.2s ease;
+}
+
+.chatbot-back img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    opacity: 0.85;
+}
+
+.chatbot-back:hover {
+    transform: scale(1.05);
+}
+
+.chatbot-back:hover img {
+    opacity: 1;
+}
+
+.chatbot-bar:focus-within .chatbot-send {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .chatbot-bar:focus-within .chatbot-voice-label,
+    .chatbot-bar:focus-within .chatbot-voice {
+        display: none;
+    }
+
+    .chatbot-bar:focus-within .chatbot-input {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+}
+
+@media(max-width:700px){
+  /* .chatbot-edit-icon,
+  .chatbot-voice{
+    display: none;
+  } */
+
+
+  .gpt-icon {
+    width: 80px;
+    height: 80px;
+  }
+}
