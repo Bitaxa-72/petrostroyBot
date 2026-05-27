@@ -226,6 +226,84 @@ def build_gpt_context(data: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def has_open_page_intent(text: str) -> bool:
+    normalized = text.lower()
+    return any(
+        phrase in normalized
+        for phrase in (
+            "открой",
+            "открыть",
+            "перейди",
+            "перейти",
+            "покажи",
+            "показать",
+            "карточку",
+            "страницу",
+            "open",
+            "show",
+        )
+    )
+
+
+def tokenize_for_match(value: str) -> set[str]:
+    return {
+        token
+        for token in re.findall(r"[a-zа-яё0-9]+", value.lower())
+        if len(token) > 1
+    }
+
+
+def find_site_url_for_request(text: str, path: Path | None = None) -> str | None:
+    if not text or not has_open_page_intent(text):
+        return None
+
+    normalized = text.lower()
+    query_tokens = tokenize_for_match(normalized)
+
+    try:
+        data = json.loads((path or site_data_path()).read_text(encoding="utf-8"))
+    except Exception:
+        logger.exception("Failed to read site data while resolving page URL")
+        data = {}
+
+    best_url = None
+    best_score = 0.0
+
+    for org in data.get("organizations", []):
+        labels = [
+            org.get("name", ""),
+            org.get("link", "").rstrip("/").rsplit("/", 1)[-1].replace("-", " "),
+            org.get("legal_info", {}).get("full_name", ""),
+            org.get("legal_info", {}).get("short_name", ""),
+        ]
+        candidate_tokens = set()
+        for label in labels:
+            candidate_tokens.update(tokenize_for_match(label))
+        if not candidate_tokens:
+            continue
+
+        matched = candidate_tokens & query_tokens
+        if not matched:
+            continue
+
+        score = len(matched) / max(len(candidate_tokens), 1)
+        if len(matched) >= 2:
+            score += 1
+        if score > best_score:
+            best_score = score
+            best_url = org.get("link")
+
+    if best_url:
+        return best_url
+
+    if "цок" in normalized or "cok" in normalized:
+        return COK_URL
+    if "организац" in normalized or "каталог" in normalized:
+        return ORGANIZATION_URL
+
+    return None
+
+
 def write_json_atomic(path: Path, data: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as tmp:
