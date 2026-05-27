@@ -19,8 +19,8 @@ require_once plugin_dir_path(__FILE__) . 'admin/save_settings.php';
 function chatbot_enqueue_scripts() {
     $plugin_url = plugins_url('/public/', __FILE__);
 
-    wp_enqueue_style('chatbot-style', $plugin_url . 'chatbot.css', [], '2.2');
-    wp_enqueue_style('chatbot-expanded', $plugin_url . 'chatbot-expanded.css', [], '2.2');
+    wp_enqueue_style('chatbot-style', $plugin_url . 'chatbot.css', [], '2.4');
+    wp_enqueue_style('chatbot-expanded', $plugin_url . 'chatbot-expanded.css', [], '2.4');
 
     wp_enqueue_script('chatbot-storage', $plugin_url . 'chatbot-storage.js', [], '2.3', true);
     wp_enqueue_script('chatbot-ai', $plugin_url . 'chatbot-ai.js', ['chatbot-storage'], '2.3', true);

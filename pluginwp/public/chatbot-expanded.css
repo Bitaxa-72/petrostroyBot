@@ -6,7 +6,7 @@
     right: 0;
     bottom: 0;
     background: transparent;
-    z-index: 999;
+    z-index: 2147483000;
     opacity: 0;
     pointer-events: none;
     transform: translateY(100%);
@@ -49,6 +49,7 @@ body.expanded .chat-window {
     
     will-change: scroll-position;
     contain: layout style paint;
+    z-index: 2147483001;
 }
 
 /* Строка ввода */
@@ -75,6 +76,7 @@ body.expanded .chatbot-bar {
     box-sizing: border-box;
     
     contain: layout style;
+    z-index: 2147483002;
 }
 
 /* Лента сообщений */
@@ -131,9 +133,14 @@ body.expanded .chatbot-back img {
 body.expanded .chatbot-send {
     position: static;
     transform: none;
+    display: flex;
     order: 3;
     margin: 0;
     transition: transform 0.2s ease;
+}
+
+body.expanded .chatbot-bar:focus-within .chatbot-send {
+    display: flex;
 }
 
 body.expanded .chatbot-send:hover {
@@ -152,6 +159,42 @@ body.expanded .chatbot-input {
 
 body.expanded .chatbot-back {
     display: flex;
+}
+
+@media (max-width: 767px) {
+    body.expanded .chat-messages {
+        bottom: 72px;
+        width: calc(100% - 16px);
+        height: calc(100dvh - 96px);
+        max-width: none;
+        padding: 16px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    body.expanded .chatbot-bar {
+        bottom: 8px;
+        width: calc(100% - 16px);
+        max-width: none;
+        min-height: 56px;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    body.expanded .chatbot-send {
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        overflow: hidden;
+    }
+
+    body.expanded .gpt-icon {
+        width: 58px;
+        height: 58px;
+    }
+
+    body.expanded .chatbot-input {
+        min-width: 0;
+    }
 }
 
 /* Лоадер */
